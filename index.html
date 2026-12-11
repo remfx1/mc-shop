@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Донат-магазин | Minecraft Сервер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Магазин привилегий и китов</h1>
+        <p>Нажми на карточку, чтобы посмотреть содержимое кита</p>
+    </header>
+
+    <!-- Сетка карточек как на ВБ -->
+    <main class="catalog">
+
+        <!-- Карточка 1: Берсерк -->
+        <div class="card" onclick="openModal(this, 'Кит «Берсерк»', '49 ₽', 'Включает: Незеритовый меч (Острота V), сет брони (Защита IV), 3 чарки, 32 золотых яблока и тотем бессмертия.')">
+            <div class="card-img">
+                <img src="https://avatars.mds.yandex.net/i?id=b32f154af6b733cd0d4eb43bdaaf52449447fe70-5234591-images-thumbs&n=13
+" alt="Кит Берсерк">
+                <span class="badge">-50%</span>
+            </div>
+            <div class="card-info">
+                <div class="price">49 ₽ <span class="old-price">99 ₽</span></div>
+                <div class="title">Кит «Берсерк» / Набор для PvP</div>
+                <button class="buy-btn">Подробнее</button>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Титан (с булавой) -->
+        <div class="card" onclick="openModal(this, 'Кит «Титан»', '119 ₽', 'Включает: Булава, полный сет незеритовой брони, элитры, фейерверки, 3 тотема и зачарованное золотое яблоко.')">
+            <div class="card-img">
+                <img src="https://i.pinimg.com/originals/b0/33/ac/b033ac4d181beee6535e7e3e820ecf69.jpg
+" alt="Кит Титан">
+                <span class="badge">-50%</span>
+            </div>
+            <div class="card-info">
+                <div class="price">119 ₽ <span class="old-price">249 ₽</span></div>
+                <div class="title">Кит «Титан» / С булавой и элитрами</div>
+                <button class="buy-btn">Подробнее</button>
+            </div>
+        </div>
+
+        <!-- Карточка 3: Титан Лайт (без булавы) -->
+        <div class="card" onclick="openModal(this, 'Кит «Титан Лайт»', '99 ₽', 'Включает: Полный сет незеритовой брони, элитры, фейерверки, 3 тотема и зачарованное золотое яблоко (без булавы).')">
+            <div class="card-img">
+                <img src="https://i.pinimg.com/736x/f5/40/08/f540082273ff2f3ba825c5bb1d7d23bb.jpg?nii=t
+" alt="Кит Титан Лайт">
+                <span class="badge">-50%</span>
+            </div>
+            <div class="card-info">
+                <div class="price">99 ₽ <span class="old-price">199 ₽</span></div>
+                <div class="title">Кит «Титан Лайт» / Максимальный буст</div>
+                <button class="buy-btn">Подробнее</button>
+            </div>
+        </div>
+
+        <!-- Карточка 4: Шахтёр -->
+        <div class="card" onclick="openModal(this, 'Кит «Шахтёр»', '19 ₽', 'Включает: Фулл алмазная броня, алмазный меч (Острота I), кирка (Эффективность V, Удача III, Прочность III), 16 золотых яблок, шалкер, 64 факела и зелья ночного зрения.')">
+            <div class="card-img">
+                <img src="https://images.meme-arsenal.com/63a9aeb13b9bac6acd797cb58c0078e9.jpg" alt="Кит Шахтёр">
+                <span class="badge hit">ХИТ</span>
+            </div>
+            <div class="card-info">
+                <div class="price">19 ₽ <span class="old-price">49 ₽</span></div>
+                <div class="title">Кит «Шахтёр» / Выгодный старт</div>
+                <button class="buy-btn">Подробнее</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Всплывающее окно с двумя шагами: 1) Описание + Ник, 2) Реквизиты -->
+    <div id="kitModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalDirect()">&times;</span>
+
+            <!-- ШАГ 1: Описание кита и ввод ника -->
+            <div id="stepDetails">
+                <img id="modalImg" src="" alt="Картинка кита">
+                <h2 id="modalTitle">Название кита</h2>
+                <p id="modalDesc">Описание предметов</p>
+
+                <input type="text" id="playerNick" class="nick-input" placeholder="Введи свой ник на сервере...">
+
+                <div class="modal-footer">
+                    <span id="modalPrice" class="modal-price">0 ₽</span>
+                    <button class="pay-btn" onclick="showRequisites()">Купить сейчас</button>
+                </div>
+            </div>
+
+            <!-- ШАГ 2: Реквизиты для оплаты -->
+            <div id="stepPay" style="display: none; text-align: left;">
+                <a href="javascript:void(0)" class="back-link" onclick="backToDetails()">← Назад к описанию</a>
+                <h2 style="margin-bottom: 15px;">Оплата заказа</h2>
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Товар:</span>
+                        <strong id="payKit">Кит</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ник:</span>
+                        <strong id="payNick">Игрок</strong>
+                    </div>
+                    <div class="summary-row total">
+                        <span>К оплате:</span>
+                        <strong id="payPrice" class="highlight-price">0 ₽</strong>
+                    </div>
+                </div>
+
+                <div class="requisites-box">
+                    <p class="req-title">Перевод по номеру карты / СБП:</p>
+                    <div class="req-item">
+                        <span id="cardNumber">2202 2082 7814 7971</span>
+                        <button class="copy-btn" onclick="copyCard(this)">Копировать</button>
+                    </div>
+                    <p class="req-note">Банк: <b>Т-Банк (Тинькофф)</b> • Получатель: <b>Сергей С.</b></p>
+                    <p class="req-warning" style="color: #ff3b30; font-weight: 900; font-size: 16px; margin-top: 10px;">
+                        ⚠️ ОБЯЗАТЕЛЬНО В КОММЕНТАРИИ К ПЕРЕВОДУ УКАЖИ НИК: <span id="commentNick" style="text-decoration: underline;">Ник</span>
+                    </p>
+                </div>
+
+                <button class="pay-btn full-width" onclick="finishOrder()">Я оплатил</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let selectedKit = '';
+        let selectedPrice = '';
+
+        function openModal(cardElement, title, price, desc) {
+            const imgSrc = cardElement.querySelector('img').src;
+            selectedKit = title;
+            selectedPrice = price;
+
+            document.getElementById('stepDetails').style.display = 'block';
+            document.getElementById('stepPay').style.display = 'none';
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('kitModal').style.display = 'flex';
+        }
+
+        function showRequisites() {
+            const nick = document.getElementById('playerNick').value.trim();
+            if (!nick) {
+                alert('Сначала введи свой ник на сервере!');
+                return;
+            }
+
+            document.getElementById('payKit').innerText = selectedKit;
+            document.getElementById('payPrice').innerText = selectedPrice;
+            document.getElementById('payNick').innerText = nick;
+            document.getElementById('commentNick').innerText = nick;
+
+            document.getElementById('stepDetails').style.display = 'none';
+            document.getElementById('stepPay').style.display = 'block';
+        }
+
+        function backToDetails() {
+            document.getElementById('stepPay').style.display = 'none';
+            document.getElementById('stepDetails').style.display = 'block';
+        }
+
+        function copyCard(btn) {
+            const cardText = document.getElementById('cardNumber').innerText;
+            navigator.clipboard.writeText(cardText);
+            btn.innerText = 'Скопировано!';
+            btn.style.backgroundColor = '#2ecc71';
+            setTimeout(() => {
+                btn.innerText = 'Копировать';
+                btn.style.backgroundColor = '#a73afd';
+            }, 2000);
+        }
+
+        function finishOrder() {
+            const nick = document.getElementById('playerNick').value.trim();
+            alert(`Заявка на выдачу «${selectedKit}» для игрока ${nick} принята! Если донат не пришёл за 5 минут — скинь чек админу.`);
+            closeModalDirect();
+        }
+
+        function closeModalDirect() {
+            document.getElementById('kitModal').style.display = 'none';
+        }
+
+        function closeModal(event) {
+            if (event.target.id === 'kitModal') {
+                closeModalDirect();
+            }
+        }
+    </script>
+
+</body>
+</html>

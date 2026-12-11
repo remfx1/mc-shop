@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата заказа | Minecraft Сервер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="pay-container">
+        <div class="pay-card">
+            <a href="index.html" class="back-link">← Вернуться в магазин</a>
+            
+            <h1>Оплата заказа</h1>
+            
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>Товар:</span>
+                    <strong id="orderKit">Загрузка...</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Игровой ник:</span>
+                    <strong id="orderNick">Загрузка...</strong>
+                </div>
+                <div class="summary-row total">
+                    <span>К оплате:</span>
+                    <strong id="orderPrice" class="highlight-price">0 ₽</strong>
+                </div>
+            </div>
+
+            <div class="requisites-box">
+                <p class="req-title">Реквизиты для перевода (СБП / Карта):</p>
+                
+                <div class="req-item">
+                    <!-- ЗАМЕНИ НОМЕР КАРТЫ НА СВОЙ -->
+                    <span id="cardNumber">2200 7000 0000 0000</span>
+                    <button class="copy-btn" onclick="copyText('cardNumber', this)">Копировать</button>
+                </div>
+
+                <p class="req-note">Банк: <b>Т-Банк (Тинькофф)</b> • Получатель: <b>Сергей С.</b></p>
+                <p class="req-warning">⚠️ В комментарии к переводу обязательно укажи свой ник: <b id="commentNick">Ник</b></p>
+            </div>
+
+            <button class="pay-btn full-width" onclick="confirmPayment()">Я оплатил заказ</button>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const kit = params.get('kit') || 'Не выбран';
+        const price = params.get('price') || '0 ₽';
+        const nick = params.get('nick') || 'Игрок';
+
+        document.getElementById('orderKit').innerText = kit;
+        document.getElementById('orderPrice').innerText = price;
+        document.getElementById('orderNick').innerText = nick;
+        document.getElementById('commentNick').innerText = nick;
+
+        function copyText(elementId, btn) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            btn.innerText = 'Скопировано!';
+            btn.style.backgroundColor = '#2ecc71';
+            setTimeout(() => {
+                btn.innerText = 'Копировать';
+                btn.style.backgroundColor = '#a73afd';
+            }, 2000);
+        }
+
+        function confirmPayment() {
+            alert(`Заявка на выдачу «${kit}» для игрока ${nick} отправлена! Если донат не пришёл в течение 5 минут — напиши администрации в Discord/TG с чеком.`);
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>
