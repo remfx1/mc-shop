@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Донат-магазин | Minecraft Сервер</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="">
 </head>
 <body>
 
@@ -14,6 +15,19 @@
     </header>
 
     <main class="catalog">
+                <!-- 0. Кит «Император» (249 ₽) -->
+        <div class="card" onclick="openModal(this, 'Кит «Император»', '249 ₽', 'Включает (ровно 1 шалкер): Фулл незеритовый сет (Защита IV, Прочность III, Починка, Невесомость IV), элитры (Прочность III, Починка), незеритовые меч, топор и кирка (топ чары, Починка), арбалет (Быстрая перезарядка III, Тройной выстрел) + 64 стрелы урона II, 2 тотема, 12 чарок, 64 золотых яблока, 32 эндер-жемчуга, 64 опыта, зелья (Сила II, Скорость II, Огнестойкость 8:00), 64 фейерверка, 2 стака TNT, 32 обсидиана, 32 кристалла Энда, огниво и 64 золотой моркови.')">
+            <div class="card-img">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_nzvKGOTjH40jMzT99Gp74_arFLjGRpUU4AgF0FP_ZCrw=s900-c-k-c0x00ffffff-no-rj" alt="Кит Император">
+                <span class="badge hit">ТОП</span>
+            </div>
+            <div class="card-info">
+                <div class="price">249 ₽ <span class="old-price">499 ₽</span></div>
+                <div class="title">Кит «Император» / Полный шалкер для доминации</div>
+                <button type="button" class="buy-btn">Подробнее</button>
+            </div>
+        </div>
+
 
         <!-- 1. Кит «Титан» (119 ₽) -->
         <div class="card" onclick="openModal(this, 'Кит «Титан»', '119 ₽', 'Включает: Булава (Прочность III, Починка), полный сет незеритовой брони (Прочность III, Починка защита 4), элитры (Прочность III, Починка), 2 стака пузырьков опыта, фейерверки, 3 тотема и зачарованное золотое яблоко.')">
@@ -43,7 +57,7 @@
         <!-- 3. Кит «Джаггернаут» (89 ₽) -->
         <div class="card" onclick="openModal(this, 'Кит «Джаггернаут»', '89 ₽', 'Включает: Полный сет незеритовой брони (Защита IV, Прочность III, Починка), незеритовый меч (Острота V, Заговор огня II, Починка), незеритовый топор (Острота V, Эффективность V), 5 тотемов бессмертия, 6 чарок, 48 золотых яблок, 3 стака пузырьков опыта, зелья силы II и скорости II (по 3 шт.).')">
             <div class="card-img">
-                <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a12-3f03-7441-9aab-998265369bfc.jpg" alt="Кит Джаггернаут">
+                <img src="https://i.pinimg.com/736x/3c/18/c0/3c18c0ab405527e4f16b1dfddf4ae8dd.jpg" alt="Кит Джаггернаут">
                 <span class="badge hit">ТАНК</span>
             </div>
             <div class="card-info">
@@ -173,13 +187,12 @@
                 </div>
 
                 <div class="requisites-box">
-                    <p class="req-title">Перевод по номеру карты / СБП: или номер телефона</p>
+                    <p class="req-title">Перевод по номеру карты / СБП:</p>
                     <div class="req-item">
-                        <span id="cardNumber">+7 918 684 05 77
-                        </span>
+                        <span id="cardNumber">2202 2082 7814 7971</span>
                         <button type="button" class="copy-btn" onclick="copyCard(this)">Копировать</button>
                     </div>
-                    <p class="req-note">Банк: <b>т-банк</b> • Получатель: <b>сергей. б.</b></p>
+                    <p class="req-note">Банк: <b>Сбербанк</b> • Получатель: <b>Марк К.</b></p>
                     <p class="req-warning" style="color: #ff3b30; font-weight: 900; font-size: 16px; margin-top: 10px;">
                         ⚠️ ОБЯЗАТЕЛЬНО В КОММЕНТАРИИ К ПЕРЕВОДУ УКАЖИ НИК: <span id="commentNick" style="text-decoration: underline;">Ник</span>
                     </p>
