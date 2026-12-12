@@ -122,7 +122,7 @@ body {
     background-color: #8c24df;
 }
 
-/* Модальное окно (когда нажал на карточку) */
+/* Модальное окно */
 .modal {
     display: none;
     position: fixed;
@@ -182,7 +182,25 @@ body {
     color: #b5b5be;
     font-size: 14px;
     line-height: 1.5;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+}
+
+/* Поле ввода ника */
+.nick-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background-color: #121215;
+    border: 1px solid #383844;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.nick-input:focus {
+    border-color: #a73afd;
 }
 
 .modal-footer {
@@ -208,8 +226,95 @@ body {
     border-radius: 10px;
     cursor: pointer;
     font-size: 15px;
+    transition: background 0.2s;
 }
 
 .pay-btn:hover {
     background-color: #27ae60;
+}
+
+.pay-btn.full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Шаг 2: Оплата */
+.back-link {
+    display: inline-block;
+    color: #9e9ea7;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+.order-summary {
+    background-color: #121215;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #b5b5be;
+}
+
+.summary-row.total {
+    border-top: 1px solid #2e2e38;
+    padding-top: 8px;
+    margin-bottom: 0;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.highlight-price {
+    color: #a73afd;
+    font-size: 18px;
+}
+
+.requisites-box {
+    background-color: #26262f;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.req-title {
+    font-size: 13px;
+    color: #9e9ea7;
+    margin-bottom: 8px !important;
+}
+
+.req-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #121215;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.copy-btn {
+    background-color: #a73afd;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.req-note {
+    font-size: 13px !important;
+    margin-bottom: 0 !important;
 }
