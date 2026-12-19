@@ -1,262 +1,390 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Донат-магазин | Minecraft Сервер</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="" href="https://i.pinimg.com/originals/43/ae/ee/43aeeed256f98b3d721d98e40df68813.jpg?nii=t">
 </head>
+
 <body>
 
     <header class="header">
-        <h1>Магазин привилегий и китов</h1>
-        <p>Нажми на карточку, чтобы посмотреть содержимое кита</p>
+        <h1>Магазин привилегий и сфер</h1>
+        <p>Нажми на карточку, чтобы посмотреть описание товара</p>
     </header>
 
-    <main class="catalog">
-                <!-- 0. Кит «велекан» (249 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «велекан»', '249 ₽', 'Включает (полный шалкер): Фулл незеритовый сет (Защита V, Прочность III, Починка), незеритовые меч (Острота VI, Прочность III, Починка) и топор, алмазная кирка, булава и трезубец, элитры (Прочность III, Починка), 7 тотемов бессмертия, 16 чарок, 64 золотых яблока, 64 золотой моркови, 64 хоруса, 64 эндер-жемчуга, 2 стака пузырьков опыта, 2 стака фейерверков и боевые зелья.')">
-            <div class="card-img">
-                <img src="https://i.pinimg.com/originals/44/77/c7/4477c724b8755bee3bf7cb4024fdb398.jpg?nii=t" alt="донат велекан">
-                <span class="badge hit">ТОП</span>
+    <div class="tabs-nav">
+        <button type="button" class="tab-btn active" onclick="filterSection('all', this)">Все товары</button>
+        <button type="button" class="tab-btn" onclick="filterSection('donate', this)">👑 Привилегии</button>
+        <button type="button" class="tab-btn" onclick="filterSection('spheres', this)">🔮 Сферы</button>
+        <button type="button" id="ordersTabBtn" class="tab-btn" style="display: none;"
+            onclick="filterSection('orders', this)">📋 Заказы</button>
+        <button type="button" id="adminLoginBtn" class="tab-btn" onclick="unlockAdmin()">🔒</button>
+    </div>
+
+    <div class="section-block" data-category="donate">
+        <h2 class="section-title">Привилегии</h2>
+        <main class="catalog">
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Император»', '249 ₽',
+                'Навсегда: Доступ к /fly, /god, /repair all, /ec, цветной ник в чате и табе, префикс [Император] и вход на заполненный сервер.',
+                'Полный шалкер: Фулл незеритовый сет (Защита V, Прочность III, Починка), незеритовые меч (Острота VI, Прочность III, Починка) и топор, булава и трезубец, элитры, 7 тотемов, 16 чарок, 64 золотых яблока, 64 хоруса, 2 стака опыта и 2 стака фейерверков.')">
+                <div class="card-img">
+                    <img src="https://i.pinimg.com/originals/44/77/c7/4477c724b8755bee3bf7cb4024fdb398.jpg?nii=t
+" alt="Император">
+                    <span class="badge hit">ТОП</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">249 ₽ <span class="old-price">499 ₽</span></div>
+                    <div class="title">Привилегия «Император» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
             </div>
-            <div class="card-info">
-                <div class="price">249 ₽ <span class="old-price">499 ₽</span></div>
-                <div class="title">Кит «велекан» / Полный шалкер для доминации</div>
-                <button type="button" class="buy-btn">Подробнее</button>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Титан»', '119 ₽',
+                'Навсегда: Доступ к /fly, /repair, /heal, /feed, /ec, цветной чат и префикс [Титан].',
+                'Булава (Прочность III, Починка), полный сет незеритовой брони (Защита IV, Прочность III, Починка), элитры (Прочность III, Починка), 2 стака пузырьков опыта, фейерверки, 3 тотема и чарка.')">
+                <div class="card-img">
+                    <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a0f-6144-7d6b-82ca-a65d8caf4a1e.jpg
+" alt="Титан">
+                    <span class="badge">-50%</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">119 ₽ <span class="old-price">249 ₽</span></div>
+                    <div class="title">Привилегия «Титан» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
             </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Титан Лайт»', '99 ₽',
+                'Навсегда: Доступ к /fly, /feed, /ec, цветной чат и префикс [Титан Лайт].',
+                'Полный сет незеритовой брони (Защита IV, Прочность III, Починка), элитры (Прочность III, Починка), 2 стака пузырьков опыта, фейерверки, 3 тотема и чарка (без булавы).')">
+                <div class="card-img">
+                    <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a0e-23a4-76a5-97be-17a0e9dbed5d.jpg
+" alt="Титан Лайт">
+                    <span class="badge">-50%</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">99 ₽ <span class="old-price">199 ₽</span></div>
+                    <div class="title">Привилегия «Титан Лайт» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Джаггернаут»', '89 ₽',
+                'Навсегда: Доступ к /heal, /feed, /ec, /hat, сохранение опыта после смерти и префикс [Джаггернаут].',
+                'Полный сет незеритовой брони (Защита IV, Прочность III, Починка), незеритовый меч (Острота V, Заговор огня II), незеритовый топор (Острота V), 5 тотемов, 6 чарок, 48 золотых яблок, 3 стака опыта и зелья.')">
+                <div class="card-img">
+                    <img src="https://i.pinimg.com/736x/3c/18/c0/3c18c0ab405527e4f16b1dfddf4ae8dd.jpg
+" alt="Джаггернаут">
+                    <span class="badge hit">ТАНК</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">89 ₽ <span class="old-price">159 ₽</span></div>
+                    <div class="title">Привилегия «Джаггернаут» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Фантом»', '69 ₽',
+                'Навсегда: Доступ к /feed, /ec, цветной чат и префикс [Фантом].',
+                'Элитры (Защита IV, Прочность III, Починка), 4 стака фейерверков, фулл алмазная броня (Защита III, Прочность III), алмазный меч (Острота III), 2 тотема, 3 чарки, 24 золотых яблока и 2 стака опыта.')">
+                <div class="card-img">
+                    <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRGi0SdIXRdUvmCpyypJTUOnUtByz682eYsYttwoDVHWvow3Kv2
+" alt="Фантом">
+                    <span class="badge">NEW</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">69 ₽ <span class="old-price">129 ₽</span></div>
+                    <div class="title">Привилегия «Фантом» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Берсерк»', '49 ₽',
+                'Навсегда: Доступ к /feed и префикс [Берсерк] в чате и табе.',
+                'Незеритовый меч (Острота V, Прочность III, Починка), сет незеритовой брони (Защита IV, Прочность III, Починка), 2 стака пузырьков опыта, 3 чарки, 32 золотых яблока и тотем бессмертия.')">
+                <div class="card-img">
+                    <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a1e-c32b-7577-8b28-2e3bb2cc8b41.jpg
+" alt="Берсерк">
+                    <span class="badge">-50%</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">49 ₽ <span class="old-price">49 ₽</span></div>
+                    <div class="title">Привилегия «Берсерк» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Рейдер»', '29 ₽',
+                'Навсегда: Доступ к /hat и префикс [Рейдер] в чате.',
+                'Фулл алмазная броня (Защита IV, Прочность III), алмазный меч (Острота IV), лук (Сила IV, Бесконечность), 64 стрелы, 16 золотых яблок, 16 эндер-пёрлов, 2 стака опыта, 16 динамита и огниво.')">
+                <div class="card-img">
+                    <img src="https://gc.cdn.giga.chat/01a289d5-9ae6-70a7-ab3f-03d1e9449a1e/01a28f27-7358-77ab-b84f-5f8b8f4acc20.jpg" alt="Рейдер">
+                    <span class="badge">NEW</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">29 ₽ <span class="old-price">29 ₽</span></div>
+                    <div class="title">Привилегия «Рейдер» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Привилегия «Шахтёр»', '19 ₽',
+                'Навсегда: Доступ к /hat и стартовый префикс [Шахтёр] в чате.',
+                'Фулл алмазная броня (Защита I, Прочность III, Починка), алмазный меч (Острота I), кирка (Эффективность V, Удача III, Починка), 2 стака опыта, 16 золотых яблок, шалкер, 64 факела и зелья ночного зрения.')">
+                <div class="card-img">
+                    <img src="https://images.meme-arsenal.com/6345de5e3f582755a1d0b4968f5c8726.jpg
+" alt="Шахтёр">
+                    <span class="badge hit">ХИТ</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">19 ₽ <span class="old-price">49 ₽</span></div>
+                    <div class="title">Привилегия «Шахтёр» / Навсегда</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="section-block" data-category="spheres">
+        <h2 class="section-title">Сферы</h2>
+        <section class="catalog" id="spheresCatalog">
+
+            <div class="card"
+                onclick="openModal(this, 'Шар бога', '49 ₽',
+                'Характеристики в левой руке: +6 Максимальное здоровье, +10% Скорость ходьбы, +20% Скорость атаки, +4 Урон.')">
+                <div class="card-img">
+                    <img src="https://mcheads.ru/heads/medium/front/xvtf.png" alt="Шар бога">
+                    <span class="badge hit">ИМБА</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">49 ₽ <span class="old-price">249 ₽</span></div>
+                    <div class="title">Шар бога / +6 ХП, +4 Урон, Скорость</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openModal(this, 'Шар дьявола Сорана', '44 ₽',
+                'Характеристики в левой руке: +3 Урон, +4 Максимальное здоровье, +5 Броня.')">
+                <div class="card-img">
+                    <img src="https://mcheads.ru/heads/medium/front/hcxa.png" alt="Шар дьявола Сорана">
+                    <span class="badge hit">ТАНК</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">44 ₽ <span class="old-price">50₽</span></div>
+                    <div class="title">Шар дьявола Сорана / +5 Броня, +4 ХП, +3 Урон</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openModal(this, 'Шар тыквенной головы', '39 ₽',
+                'Характеристики в левой руке: +4 Урон, +10% Скорость ходьбы, -3 Броня, +4 Твердость брони.')">
+                <div class="card-img">
+                    <img src="https://mcheads.ru/heads/medium/front/ngps.png" alt="Шар тыквенной головы">
+                    <span class="badge">-50%</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">39 ₽ <span class="old-price">80 ₽</span></div>
+                    <div class="title">Шар тыквенной головы / +4 Урон и Твёрдость</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+            <div class="card" onclick="openModal(this, 'Шар вора', '39 ₽',
+                'Характеристики в левой руке: +4 Урон, -4 Максимальное здоровье, +2 Броня.')">
+                <div class="card-img">
+                    <img src="https://mcheads.ru/heads/medium/front/eudx.png" alt="Шар вора">
+                    <span class="badge hit">PVP</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">39 ₽ <span class="old-price">159 ₽</span></div>
+                    <div class="title">Шар вора / +4 Урон и +2 Броня</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card"
+                onclick="openModal(this, 'Шар паука', '30 ₽',
+                'Характеристики в левой руке: +50% Скорость ходьбы, +15% Скорость атаки, +3 Урон, -3 Максимальное здоровье.')">
+                <div class="card-img">
+                    <img src="https://minecraft.wiki/images/Spider_Jockey_JE7_BE4.png?475a9" alt="Шар паука">
+                    <span class="badge hit">PVP</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">30 ₽ <span class="old-price">30 ₽</span></div>
+                    <div class="title">Шар паука / +50% Скорость и +3 Урон</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openModal(this, 'ШАР света', '49 ₽',
+                'Характеристики в левой руке: +30 скорости ходьбы, +2 Урон, -3 броня.')">
+                <div class="card-img">
+                    <img src="https://mcheads.ru/heads/medium/front/cpko.png" alt="ШАР света">
+                    <span class="badge">ХИТ</span>
+                </div>
+                <div class="card-info">
+                    <div class="price">20 ₽ <span class="old-price">20 ₽</span></div>
+                    <div class="title">ШАР света / +30 Скорость и +2 Урон</div>
+                    <button type="button" class="buy-btn">Подробнее</button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    <div class="section-block" data-category="orders" style="display: none;">
+        <div
+            style="max-width: 1100px; margin: 0 auto 16px auto; display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="margin: 0;">📋 Список заказов</h2>
+            <button type="button" class="tab-btn" onclick="clearAllOrders()"
+                style="background: #ff3b30; color: #fff; border: none;">Очистить все</button>
         </div>
+        <div id="ordersList"
+            style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;"></div>
+    </div>
 
-
-        <!-- 1. Кит «Титан» (119 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Титан»', '119 ₽', 'Включает: Булава (Прочность III, Починка), полный сет незеритовой брони (Прочность III, Починка защита 4), элитры (Прочность III, Починка), 2 стака пузырьков опыта, фейерверки, 3 тотема и зачарованное золотое яблоко.')">
-            <div class="card-img">
-                <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a0f-6144-7d6b-82ca-a65d8caf4a1e.jpg" alt="Кит Титан">
-                <span class="badge">-50%</span>
-            </div>
-            <div class="card-info">
-                <div class="price">119 ₽ <span class="old-price">249 ₽</span></div>
-                <div class="title">Кит «Титан» / С булавой и элитрами</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <div class="card" onclick="openModal(this, 'Кит «Титан Лайт»', '99 ₽', 'Включает: Полный сет незеритовой брони (Прочность III, Починка защита 4), элитры (Прочность III, Починка), 2 стака пузырьков опыта, фейерверки, 3 тотема и зачарованное золотое яблоко (без булавы).')">
-            <div class="card-img">
-                <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a0e-23a4-76a5-97be-17a0e9dbed5d.jpg">
-                <span class="badge">-50%</span>
-            </div>
-            <div class="card-info">
-                <div class="price">99 ₽ <span class="old-price">199 ₽</span></div>
-                <div class="title">Кит «Титан Лайт» / Максимальный буст</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 3. Кит «Джаггернаут» (89 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Джаггернаут»', '89 ₽', 'Включает: Полный сет незеритовой брони (Защита IV, Прочность III, Починка), незеритовый меч (Острота V, Заговор огня II, Починка), незеритовый топор (Острота V, Эффективность V), 5 тотемов бессмертия, 6 чарок, 48 золотых яблок, 3 стака пузырьков опыта, зелья силы II и скорости II (по 3 шт.).')">
-            <div class="card-img">
-                <img src="https://i.pinimg.com/736x/3c/18/c0/3c18c0ab405527e4f16b1dfddf4ae8dd.jpg" alt="Кит Джаггернаут">
-                <span class="badge hit">ТАНК</span>
-            </div>
-            <div class="card-info">
-                <div class="price">89 ₽ <span class="old-price">159 ₽</span></div>
-                <div class="title">Кит «Джаггернаут» / Тяжёлый танк PvP</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 4. Кит «Фантом» (69 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Фантом»', '69 ₽', 'Включает: Элитры (Прочность III, Починка защита 4), 4 стака фейерверков, фулл алмазная броня (Защита III, Прочность III), алмазный меч (Острота III, Прочность III), 2 тотема бессмертия, 3 чарки, 24 золотых яблока и 2 стака пузырьков опыта.')">
-            <div class="card-img">
-                <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRGi0SdIXRdUvmCpyypJTUOnUtByz682eYsYttwoDVHWvow3Kv2
-" alt="Кит Фантом">
-                <span class="badge">NEW</span>
-            </div>
-            <div class="card-info">
-                <div class="price">69 ₽ <span class="old-price">129 ₽</span></div>
-                <div class="title">Кит «Фантом» / Элитры и 4 стака фейров</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 5. Кит «Штурмовик» (52 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Штурмовик»', '52 ₽', 'Включает: Полный сет незеритовой брони (Защита IV, Прочность III, Починка), незеритовый меч (Острота IV, Починка), арбалет (Быстрая перезарядка III, Тройной выстрел), 3 стака стрел, 1 тотем бессмертия, 2 чарки, 24 золотых яблока и 2 стака пузырьков опыта.')">
-            <div class="card-img">
-                <img src="https://cdn.metamods.net/images/mods/crossbows-backport/logo.png" alt="Кит Штурмовик">
-                <span class="badge">NEW</span>
-            </div>
-            <div class="card-info">
-                <div class="price">52 ₽ <span class="old-price">99 ₽</span></div>
-                <div class="title">Кит «Штурмовик» / Арбалет и незеритка</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 6. Кит «Берсерк» (49 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Берсерк»', '49 ₽', 'Включает: Незеритовый меч (Острота V, Прочность III, Починка), сет незеритовой брони (Защита IV, Прочность III, Починка), 2 стака пузырьков опыта, 3 чарки, 32 золотых яблока и тотем бессмертия.')">
-            <div class="card-img">
-                <img src="https://gc.cdn.giga.chat/01a26a0b-fb7e-78f1-af2f-72010b8fe312/01a26a1e-c32b-7577-8b28-2e3bb2cc8b41.jpg" alt="Кит Берсерк">
-                <span class="badge">-50%</span>
-            </div>
-            <div class="card-info">
-                <div class="price">49 ₽ <span class="old-price">99 ₽</span></div>
-                <div class="title">Кит «Берсерк» / Набор для PvP</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 7. Кит «Рейдер» (29 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Рейдер»', '29 ₽', 'Включает: Фулл алмазная броня (Защита IV, Прочность III), алмазный меч (Острота IV), лук (Сила IV, Бесконечность), 64 стрелы, 16 золотых яблок, 16 эндер-пёрлов, 2 стака пузырьков опыта, 16 динамита и огниво.')">
-            <div class="card-img">
-                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT_q7QMQcqLXolagWgAAjAAGXjsR4jt9f5aO_Fit5eCjokn0magFqMr-ZQPG0g
-" alt="Кит Рейдер">
-                <span class="badge">NEW</span>
-            </div>
-            <div class="card-info">
-                <div class="price">29 ₽ <span class="old-price">59 ₽</span></div>
-                <div class="title">Кит «Рейдер» / Для вылазок и рейдов</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 8. Кит «Шахтёр» (19 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Шахтёр»', '19 ₽', 'Включает: Фулл алмазная броня (защита 1 Прочность III, Починка), алмазный меч (Острота I, Прочность III, Починка), кирка (Эффективность V, Удача III, Прочность III, Починка), 2 стака пузырьков опыта, 16 золотых яблок, шалкер, 64 факела и зелья ночного зрения.')">
-            <div class="card-img">
-                <img src="https://images.meme-arsenal.com/6345de5e3f582755a1d0b4968f5c8726.jpg
-" alt="Кит Шахтёр">
-                <span class="badge hit">ХИТ</span>
-            </div>
-            <div class="card-info">
-                <div class="price">19 ₽ <span class="old-price">49 ₽</span></div>
-                <div class="title">Кит «Шахтёр» / Выгодный старт</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-        <!-- 9. Кит «Булава» (19 ₽) -->
-        <div class="card" onclick="openModal(this, 'Кит «Булава»', '19 ₽', 'Включает: Булава (без чар) и 3 стака зарядов ветра.')">
-            <div class="card-img">
-                <img src="https://avatars.mds.yandex.net/i?id=cc8cc4182b8df7a5da30f6ebcf5f61f4_l-5335399-images-thumbs&n=13
-" alt="Кит Булава">
-                <span class="badge">-60%</span>
-            </div>
-            <div class="card-info">
-                <div class="price">19 ₽ <span class="old-price">49 ₽</span></div>
-                <div class="title">Кит «Булава» / С зарядами ветра</div>
-                <button type="button" class="buy-btn">Подробнее</button>
-            </div>
-        </div>
-
-    </main>
     <div id="kitModal" class="modal" onclick="closeModal(event)">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModalDirect()">&times;</span>
-            
-            <div id="stepDetails">
-                <img id="modalImg" src="" alt="Картинка кита">
-                <h2 id="modalTitle">Название кита</h2>
-                <p id="modalDesc">Описание предметов</p>
-                
-                <input type="text" id="playerNick" class="nick-input" placeholder="Введи свой ник на сервере...">
-                
-                <div class="modal-footer">
-                    <span id="modalPrice" class="modal-price">0 ₽</span>
-                    <button type="button" class="pay-btn" onclick="showRequisites()">Купить сейчас</button>
+
+            <img id="modalImg" src="" alt="Картинка товара">
+            <h2 id="modalTitle">Название товара</h2>
+
+            <div id="modalTabs" class="css-tabs">
+                <input type="radio" name="priv-kit-tab" id="tab-priv" class="tab-r1" checked>
+                <input type="radio" name="priv-kit-tab" id="tab-kit" class="tab-r2">
+
+                <div class="css-tab-labels">
+                    <label for="tab-priv" class="lbl-1">👑 Привилегия</label>
+                    <label for="tab-kit" class="lbl-2">⚔️ Кит (кд 7 дней)</label>
+                </div>
+
+                <div id="privText" class="css-tab-panel panel-1">Описание привилегии</div>
+
+                <div class="css-tab-panel panel-2">
+                    <span class="kit-cd-badge">⏳ Перезарядка кита: 7 дней</span><br>
+                    <span id="kitText">Описание кита</span>
                 </div>
             </div>
 
-            <div id="stepPay" style="display: none; text-align: left;">
-                <a href="javascript:void(0)" class="back-link" onclick="backToDetails()">← Назад к описанию</a>
-                <h2 style="margin-bottom: 15px;">Оплата заказа</h2>
-                
-                <div class="order-summary">
-                    <div class="summary-row">
-                        <span>Товар:</span>
-                        <strong id="payKit">Кит</strong>
-                    </div>
-                    <div class="summary-row">
-                        <span>Ник:</span>
-                        <strong id="payNick">Игрок</strong>
-                    </div>
-                    <div class="summary-row total">
-                        <span>К оплате:</span>
-                        <strong id="payPrice" class="highlight-price">0 ₽</strong>
-                    </div>
-                </div>
+            <p id="sphereText" style="display: none;">Описание сферы</p>
 
-                <div class="requisites-box">
-                    <p class="req-title">Перевод по номеру карты / СБП:</p>
-                    <div class="req-item">
-                        <span id="cardNumber">2202 2082 7814 7971</span>
-                        <button type="button" class="copy-btn" onclick="copyCard(this)">Копировать</button>
-                    </div>
-                    <p class="req-note">Банк: <b>Сбербанк</b> • Получатель: <b>Марк К.</b></p>
-                    <p class="req-warning" style="color: #ff3b30; font-weight: 900; font-size: 16px; margin-top: 10px;">
-                        ⚠️ ОБЯЗАТЕЛЬНО В КОММЕНТАРИИ К ПЕРЕВОДУ УКАЖИ НИК: <span id="commentNick" style="text-decoration: underline;">Ник</span>
-                    </p>
-                </div>
+            <input type="text" id="playerNick" class="nick-input" placeholder="Введи свой ник на сервере...">
 
-                <button type="button" class="pay-btn full-width" onclick="finishOrder()">Я оплатил</button>
+            <div class="modal-footer">
+                <span id="modalPrice" class="modal-price">0 ₽</span>
+                <button type="button" class="pay-btn" onclick="goToPay()">Купить сейчас</button>
             </div>
         </div>
     </div>
 
     <script>
+        const ADMIN_PASS = '1225ttyy';
         let selectedKit = '';
         let selectedPrice = '';
 
-        function openModal(cardElement, title, price, desc) {
+        function filterSection(category, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.querySelectorAll('.section-block').forEach(block => {
+                if (category === 'all') {
+                    block.style.display = block.dataset.category === 'orders' ? 'none' : 'block';
+                } else {
+                    block.style.display = block.dataset.category === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        function unlockAdmin() {
+            const pass = prompt('Введи пароль админа:');
+            if (pass === ADMIN_PASS) {
+                document.getElementById('ordersTabBtn').style.display = 'inline-block';
+                document.getElementById('adminLoginBtn').style.display = 'none';
+                renderOrders();
+                filterSection('orders', document.getElementById('ordersTabBtn'));
+            } else if (pass !== null) {
+                alert('Неверный пароль!');
+            }
+        }
+
+        function renderOrders() {
+            const list = document.getElementById('ordersList');
+            const orders = JSON.parse(localStorage.getItem('mc_orders') || '[]');
+
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="color: #9e9ea7; padding: 20px; background: #1e1e24; border-radius: 14px;">Пока новых заказов нет.</p>';
+                return;
+            }
+
+            list.innerHTML = orders.map((item, index) => `
+                <div style="background: #1e1e24; padding: 16px 20px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-left: 4px solid #2ecc71;">
+                    <div>
+                        <div style="font-size: 16px; font-weight: 800; color: #fff;">👤 ${item.nick} — <span style="color: #c882ff;">${item.kit}</span></div>
+                        <div style="font-size: 13px; color: #9e9ea7; margin-top: 4px;">💵 Сумма: <b>${item.price}</b> • 🕒 ${item.time}</div>
+                    </div>
+                    <button type="button" onclick="deleteOrder(${index})" style="background: #2ecc71; color: #121215; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;">✅ Выдал</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteOrder(index) {
+            const orders = JSON.parse(localStorage.getItem('mc_orders') || '[]');
+            orders.splice(index, 1);
+            localStorage.setItem('mc_orders', JSON.stringify(orders));
+            renderOrders();
+        }
+
+        function clearAllOrders() {
+            if (confirm('Точно удалить все заказы из списка?')) {
+                localStorage.removeItem('mc_orders');
+                renderOrders();
+            }
+        }
+
+        function openModal(cardElement, title, price, privDesc, kitDesc = '') {
             const imgSrc = cardElement.querySelector('img').src;
             selectedKit = title;
             selectedPrice = price;
 
-            document.getElementById('stepDetails').style.display = 'block';
-            document.getElementById('stepPay').style.display = 'none';
-
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalPrice').innerText = price;
             document.getElementById('modalImg').src = imgSrc;
-            document.getElementById('modalDesc').innerText = desc;
+
+            if (kitDesc) {
+                document.getElementById('modalTabs').style.display = 'block';
+                document.getElementById('sphereText').style.display = 'none';
+                document.getElementById('privText').innerText = privDesc;
+                document.getElementById('kitText').innerText = kitDesc;
+                document.getElementById('tab-priv').checked = true;
+            } else {
+                document.getElementById('modalTabs').style.display = 'none';
+                document.getElementById('sphereText').style.display = 'block';
+                document.getElementById('sphereText').innerText = privDesc;
+            }
+
             document.getElementById('kitModal').style.display = 'flex';
         }
 
-        function showRequisites() {
+        function goToPay() {
             const nick = document.getElementById('playerNick').value.trim();
             if (!nick) {
                 alert('Сначала введи свой ник на сервере!');
                 return;
             }
-            document.getElementById('payKit').innerText = selectedKit;
-            document.getElementById('payPrice').innerText = selectedPrice;
-            document.getElementById('payNick').innerText = nick;
-            document.getElementById('commentNick').innerText = nick;
-
-            document.getElementById('stepDetails').style.display = 'none';
-            document.getElementById('stepPay').style.display = 'block';
-        }
-
-        function backToDetails() {
-            document.getElementById('stepPay').style.display = 'none';
-            document.getElementById('stepDetails').style.display = 'block';
-        }
-
-        function copyCard(btn) {
-            const cardText = document.getElementById('cardNumber').innerText;
-            navigator.clipboard.writeText(cardText);
-            btn.innerText = 'Скопировано!';
-            btn.style.backgroundColor = '#2ecc71';
-            setTimeout(() => {
-                btn.innerText = 'Копировать';
-                btn.style.backgroundColor = '#a73afd';
-            }, 2000);
-        }
-
-        function finishOrder() {
-            const nick = document.getElementById('playerNick').value.trim();
-            alert(`Заявка на выдачу «${selectedKit}» для игрока ${nick} принята! Если донат не пришёл за 5 минут — скинь чек админу.`);
-            closeModalDirect();
+            const url = `pay.html?kit=${encodeURIComponent(selectedKit)}&price=${encodeURIComponent(selectedPrice)}&nick=${encodeURIComponent(nick)}`;
+            window.location.href = url;
         }
 
         function closeModalDirect() {
@@ -270,4 +398,5 @@
         }
     </script>
 </body>
+
 </html>
