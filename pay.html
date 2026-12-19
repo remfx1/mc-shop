@@ -30,19 +30,18 @@
             </div>
 
             <div class="requisites-box">
-                <p class="req-title">Реквизиты для перевода (СБП / Карта):</p>
+                <p class="req-title">Реквизиты для перевода (СБП):</p>
                 
                 <div class="req-item">
-                    <!-- ЗАМЕНИ НОМЕР КАРТЫ НА СВОЙ -->
-                    <span id="cardNumber">2200 7000 0000 0000</span>
-                    <button class="copy-btn" onclick="copyText('cardNumber', this)">Копировать</button>
+                    <span id="cardNumber">+7-918-684-05-77</span>
+                    <button type="button" class="copy-btn" onclick="copyText('cardNumber', this)">Копировать</button>
                 </div>
-
+            <h2>при неверном переводе сайт и сервер полностью не виноваты
                 <p class="req-note">Банк: <b>Т-Банк (Тинькофф)</b> • Получатель: <b>Сергей С.</b></p>
-                <p class="req-warning">⚠️ В комментарии к переводу обязательно укажи свой ник: <b id="commentNick">Ник</b></p>
-            </div>
+                <p class="req-warning">⚠️ В комментарии к переводу обязательно укажи свой ник:описании <b id="commentNick">Ник</b></p>
+            </div></h2>
 
-            <button class="pay-btn full-width" onclick="confirmPayment()">Я оплатил заказ</button>
+            <button type="button" class="pay-btn full-width" onclick="confirmPayment()">Я оплатил заказ</button>
         </div>
     </div>
 
@@ -69,7 +68,12 @@
         }
 
         function confirmPayment() {
-            alert(`Заявка на выдачу «${kit}» для игрока ${nick} отправлена! Если донат не пришёл в течение 5 минут — напиши администрации в Discord/TG с чеком.`);
+            const now = new Date().toLocaleString('ru-RU');
+            const orders = JSON.parse(localStorage.getItem('mc_orders') || '[]');
+            orders.unshift({ nick: nick, kit: kit, price: price, time: now });
+            localStorage.setItem('mc_orders', JSON.stringify(orders));
+
+            alert(`Заявка на выдачу «${kit}» для игрока ${nick} отправлена! Если донат не пришёл в течение 5 минут — напиши администрации с чеком в дс-remfxx.`);
             window.location.href = 'index.html';
         }
     </script>
